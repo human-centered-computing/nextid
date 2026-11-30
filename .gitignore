@@ -6,3 +6,7 @@
 *.jar
 **/target/
 *.log
+
+.institution-build/
+
+/LOCAL-RUN.txt

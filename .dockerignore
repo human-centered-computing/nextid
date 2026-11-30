@@ -5,3 +5,5 @@
 .nextid-core.tmp.*
 **/target
 *.log
+
+.institution-build
