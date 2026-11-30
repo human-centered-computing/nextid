@@ -7,3 +7,4 @@
 *.log
 
 .institution-build
+**/__pycache__
