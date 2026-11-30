@@ -68,3 +68,13 @@ The GitHub Actions workflow builds and checks the image; successful approved mai
 ## Status
 
 Initial public product foundation. Prior candidate builds and synthetic database/realm smoke checks passed. The latest revision, image publication, screen-level testing and independent security and human-benefit verification remain pending. No production deployment is claimed. Upstream notices are retained in [NOTICE](NOTICE); licensing of original product additions must be confirmed before granting redistribution rights.
+
+## Institution image build
+
+NextID uses the verified `nextopensource/Core/NextID-Core/source` baseline, then adds its product extension and reads all Harran image configuration exclusively from private `nextconfig/harran.edu.tr/NextID`:
+
+```bash
+bash scripts/build-institution.sh ../nextconfig/harran.edu.tr/NextID nextid:harran-local
+```
+
+Build the locked Core and generic product first using the source-build instructions above. The resulting institution image contains its themes, realm, group/role/client policies and machine-account definitions. It contains no human users or credentials. NextConfig supplies runtime secrets and PostgreSQL; no theme/realm bind mounts are needed. Existing realms require the non-destructive local reconciliation helper, since import intentionally skips existing realms. See the Turkish instructions and NextConfig NextID runbook for details. Institution build/publication is orchestrated from private NextConfig, not from public product CI with private configuration.

@@ -68,3 +68,25 @@ GitHub Actions iş akışı imajı derleyip kontrol eder; onaylı ana dalın ba�
 ## Durum
 
 Herkese açık ilk ürün temeli. Önceki aday sürümlerin derleme ve sentetik veritabanı/realm çalışma kontrolleri başarılıdır. Son sürüm, imaj yayını, ekran bazında testler, bağımsız güvenlik ve insan faydası doğrulaması henüz tamamlanmamıştır. Üretim ortamına dağıtım iddia edilmez. Üst kaynak bildirimleri [NOTICE](NOTICE) dosyasında korunur; özgün ürün eklerinin yeniden dağıtım lisansı ayrıca kesinleştirilmelidir.
+
+## Kurum imajı: Harran
+
+Açık kaynak çekirdeği yalnızca `nextopensource/Core/NextID-Core/source` içindeki doğrulanmış, sabitlenmiş kaynaktan alınır. Bu depodaki ürün katmanı NextID temalarını ve olay dinleyicisini ekler. Harran'a ait yapılandırmalar yalnızca özel `nextconfig/harran.edu.tr/NextID` dizininden okunur.
+
+```bash
+# Çekirdek ve ortak ürün imajı (ilk derleme):
+bash scripts/fetch-core.sh
+bash scripts/build-local.sh
+# Kurum dosyalarını imaja paketle:
+bash scripts/build-institution.sh ../nextconfig/harran.edu.tr/NextID nextid:harran-local
+# Hazır kurum imajını Docker ile çalıştır:
+cd ../nextconfig
+python3 scripts/init-local.py
+scripts/module.sh NextID up -d
+# Mevcut bir yerel realm için silmeden ayar eşitlemesi:
+python3 scripts/configure-local-identity.py
+```
+
+Kurum imajı tema, erişim modeli, realm ve servis hesabı politika tanımlarını içerir; gerçek kullanıcılar, parolalar, gizli anahtarlar içermez. Çalıştırma yalnızca imaj, veritabanı ve çalışma anı gizli bilgilerini kullanır; yerel tema/realm dosyası bağlamaz. Mevcut realm'ler otomatik içe aktarımla değiştirilmez; eşitleme yardımcısı bu nedenle ayrıdır. Yönetim panelinde `harranuniversity` realm'ini seçin.
+
+Kurum imajı için özel NextConfig deposunda elle başlatılan `Build Harran NextID` iş akışı hazırlanmıştır. Yayın isteğe bağlıdır ve önceden oluşturulmuş özel `nextid-harran` paketi ile `HCC_REGISTRY_TOKEN` gerektirir; kurum ayarları açık ürün deposunun CI çıktılarında yayınlanmaz.
