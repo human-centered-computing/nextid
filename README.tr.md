@@ -90,3 +90,12 @@ python3 scripts/configure-local-identity.py
 Kurum imajı tema, erişim modeli, realm ve servis hesabı politika tanımlarını içerir; gerçek kullanıcılar, parolalar, gizli anahtarlar içermez. Çalıştırma yalnızca imaj, veritabanı ve çalışma anı gizli bilgilerini kullanır; yerel tema/realm dosyası bağlamaz. Mevcut realm'ler otomatik içe aktarımla değiştirilmez; eşitleme yardımcısı bu nedenle ayrıdır. Yönetim panelinde `harranuniversity` realm'ini seçin.
 
 Kurum imajı için özel NextConfig deposunda elle başlatılan `Build Harran NextID` iş akışı hazırlanmıştır. Yayın isteğe bağlıdır ve önceden oluşturulmuş özel `nextid-harran` paketi ile `HCC_REGISTRY_TOKEN` gerektirir; kurum ayarları açık ürün deposunun CI çıktılarında yayınlanmaz.
+
+## Alan adıyla yerel çalıştırma
+
+```bash
+cd ../nextconfig/harran.edu.tr/NextID
+./run.sh up -d --build
+```
+
+Tüm kaynaklar sabitlenmiş HCC depo sürümlerinden alınır; eski NETXLIFE klasörü çalışma bağımlılığı değildir. Yerel alan adı ve sertifika kurulumundaki yönetici adımı NextConfig içinde açıklanır. Yeni adresler https://nextlife.harran.edu.tr ve https://nextid.harran.edu.tr olacaktır.
