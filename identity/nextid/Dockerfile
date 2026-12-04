@@ -1,7 +1,7 @@
 ARG CORE_IMAGE=nextid-core:26.8.2-local
 FROM ${CORE_IMAGE} AS core-base
 
-FROM maven:3.9-eclipse-temurin-21 AS listener-build
+FROM maven:3.10.2-eclipse-temurin-25-noble@sha256:683ef25a79a554853a86074418a2c9873edf9feebfca6d305baaddce3f22d42a AS listener-build
 # Compile the product extension against the exact Core jars, without fetching another Core.
 COPY --from=core-base /opt/keycloak/lib/lib/main/ /classpath/
 COPY identity/nextid/extensions/nextid-nextlog-listener/src/ /src/
@@ -17,3 +17,4 @@ COPY --chown=1000:0 themes/nextid/ /opt/keycloak/themes/nextid/
 COPY --from=listener-build --chown=1000:0 /nextid-nextlog-listener.jar /opt/keycloak/providers/
 RUN /opt/keycloak/bin/kc.sh build --db=postgres --health-enabled=true
 ENTRYPOINT ["/opt/keycloak/bin/kc.sh"]
+

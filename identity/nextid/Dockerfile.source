@@ -1,12 +1,12 @@
-FROM maven:3.9-eclipse-temurin-21 AS source-build
+FROM maven:3.10.2-eclipse-temurin-25-noble@sha256:683ef25a79a554853a86074418a2c9873edf9feebfca6d305baaddce3f22d42a AS source-build
 RUN apt-get update && apt-get install -y --no-install-recommends git libicu-dev ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /product
 COPY . .
 RUN bash scripts/fetch-core.sh
 WORKDIR /product/.nextid-core
-# Bootstrap retries leave the reviewed Core untouched and tolerate transient Maven download failures.
-RUN for attempt in 1 2 3; do ./mvnw --version && break; test "$attempt" -lt 3 || exit 1; sleep 5; done && \
-    ./mvnw -B -pl quarkus/deployment,quarkus/dist -am -DskipTests clean install && \
+# The pinned image supplies Maven 3.10.2; do not bootstrap a different wrapper distribution.
+RUN for attempt in 1 2 3; do mvn --version && break; test "$attempt" -lt 3 || exit 1; sleep 5; done && \
+    mvn -B -pl quarkus/deployment,quarkus/dist -am -DskipTests clean install && \
     mkdir /distribution && \
     version="$(sed -n 's/^KEYCLOAK_VERSION=//p' /product/core.lock)" && \
     tar -xzf "quarkus/dist/target/keycloak-${version}.tar.gz" -C /distribution --strip-components=1
@@ -15,7 +15,7 @@ RUN mkdir /listener-classes && \
     cp -R /product/identity/nextid/extensions/nextid-nextlog-listener/src/main/resources/. /listener-classes/ && \
     jar --create --file /nextid-nextlog-listener.jar -C /listener-classes .
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25.0.5.1_2-jre-noble@sha256:22979b66470fe2b26bfe2716793388ddcc131cc6965772f1d0383c8154138fdd
 ENV KC_RUN_IN_CONTAINER=true
 WORKDIR /opt/keycloak
 COPY --from=source-build --chown=1000:0 /distribution/ /opt/keycloak/
@@ -28,3 +28,4 @@ LABEL org.opencontainers.image.source="https://github.com/human-centered-computi
       org.opencontainers.image.title="NextID source-built product"
 EXPOSE 8080 9000
 ENTRYPOINT ["/opt/keycloak/bin/kc.sh"]
+
