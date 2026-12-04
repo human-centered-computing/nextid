@@ -1,13 +1,13 @@
-FROM maven:3.9-eclipse-temurin-21 AS source-build
+FROM maven:3.10.2-eclipse-temurin-25-noble@sha256:683ef25a79a554853a86074418a2c9873edf9feebfca6d305baaddce3f22d42a AS source-build
 ARG KEYCLOAK_VERSION=26.8.2
 RUN apt-get update && apt-get install -y --no-install-recommends libicu-dev && rm -rf /var/lib/apt/lists/*
 WORKDIR /build
 COPY . .
-RUN ./mvnw -B -pl quarkus/deployment,quarkus/dist -am -DskipTests clean install && \
+RUN mvn -B -pl quarkus/deployment,quarkus/dist -am -DskipTests clean install && \
     mkdir -p /distribution && \
     tar -xzf "quarkus/dist/target/keycloak-${KEYCLOAK_VERSION}.tar.gz" -C /distribution --strip-components=1
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25.0.5.1_2-jre-noble@sha256:22979b66470fe2b26bfe2716793388ddcc131cc6965772f1d0383c8154138fdd
 ENV KC_RUN_IN_CONTAINER=true
 WORKDIR /opt/keycloak
 COPY --from=source-build --chown=1000:0 /distribution/ /opt/keycloak/
@@ -15,3 +15,4 @@ RUN mkdir -p /opt/keycloak/data/import && chown -R 1000:0 /opt/keycloak && chmod
 USER 1000
 EXPOSE 8080 8443 9000
 ENTRYPOINT ["/opt/keycloak/bin/kc.sh"]
+

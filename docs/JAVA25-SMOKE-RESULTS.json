@@ -1,0 +1,13 @@
+{
+  "discovery": "passed",
+  "jwks": "passed",
+  "synthetic_password_login": "passed",
+  "login_html": "passed",
+  "unauthenticated_admin_denial": "passed",
+  "refresh": "passed",
+  "logout_revocation": "passed",
+  "health": "UP",
+  "java": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+  "postgres": "18.7",
+  "keycloak": "26.8.2"
+}
