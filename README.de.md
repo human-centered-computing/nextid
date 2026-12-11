@@ -1,8 +1,8 @@
+[English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [العربية](README.ar.md) · [Kurmancî](README.ku.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+
 # NextID
 
 > Übersetzungsstatus: KI-unterstützter Entwurf, menschliche Sprachprüfung ausstehend.
-
-[English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [العربية](README.ar.md)
 
 NextID ist das zentrale Identitäts- und Zugriffsmanagement von NextLife. Menschen und autorisierte Softwarekomponenten erhalten eine gemeinsame Identitätsgrundlage für sichere Anmeldung bei integrierten Anwendungen, ohne separate Konten.
 
