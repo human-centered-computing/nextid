@@ -2,6 +2,8 @@
 
 # NextID
 
+[İş akışı ve algoritma](docs/WORKFLOW.tr.md)
+
 NextID, NextLife'ın merkezi kimlik ve erişim yönetimi ürünüdür. İnsanlar ve yetkilendirilmiş yazılım bileşenleri için ortak kimlik temeli sağlar. Böylece kullanıcılar her uygulama için ayrı bir hesap oluşturmak zorunda kalmadan NextLife uygulamalarında güvenli biçimde kimlik doğrulayabilir.
 
 ## NextID ne yapar?
