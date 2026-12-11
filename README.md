@@ -2,6 +2,8 @@
 
 # NextID
 
+[Workflow and algorithm](docs/WORKFLOW.md)
+
 NextID is NextLife's central identity and access management product. It provides a shared identity foundation for people and authorized workloads, so users can securely authenticate across NextLife applications without creating a separate account in every application.
 
 ## What does NextID do?

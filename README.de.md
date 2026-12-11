@@ -2,6 +2,8 @@
 
 # NextID
 
+[Ablauf und Algorithmus (Englisch)](docs/WORKFLOW.md)
+
 > Übersetzungsstatus: KI-unterstützter Entwurf, menschliche Sprachprüfung ausstehend.
 
 NextID ist das zentrale Identitäts- und Zugriffsmanagement von NextLife. Menschen und autorisierte Softwarekomponenten erhalten eine gemeinsame Identitätsgrundlage für sichere Anmeldung bei integrierten Anwendungen, ohne separate Konten.
