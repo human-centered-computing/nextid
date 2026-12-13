@@ -1,0 +1,47 @@
+{
+  "realm": "nextlife",
+  "displayName": "NextLife",
+  "enabled": true,
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "en",
+    "tr"
+  ],
+  "defaultLocale": "en",
+  "loginTheme": "nextid",
+  "accountTheme": "nextid",
+  "adminTheme": "nextid",
+  "sslRequired": "external",
+  "clients": [],
+  "users": [],
+  "emailTheme": "nextid",
+  "roles": {
+    "realm": [
+      {
+        "name": "NEXTID_SUPERADMIN",
+        "description": "Institution administrator for the NextLife application"
+      },
+      {
+        "name": "nextlife.view",
+        "description": "Access the NextLife portal"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "NextLife Administrators",
+      "realmRoles": [
+        "NEXTID_SUPERADMIN",
+        "nextlife.view"
+      ]
+    },
+    {
+      "name": "NextLife Members",
+      "realmRoles": [
+        "nextlife.view"
+      ]
+    }
+  ]
+}
