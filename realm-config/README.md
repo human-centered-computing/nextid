@@ -18,3 +18,8 @@ The tool prompts for passwords; the seed contains none. It creates one local
 administrator, requires password change and MFA, and refuses a second account.
 Set module clients and redirect URLs in the institution deployment before
 connecting any modules. This command does not migrate users or enable those modules.
+
+NextID owns user and group identities. The seed deliberately declares no module
+permissions for these groups. Bind NextID user and group identifiers to
+application roles in NextRole. NextID retains only its own identity-management
+and self-account permissions for the first administrator.

@@ -17,31 +17,12 @@
   "clients": [],
   "users": [],
   "emailTheme": "nextid",
-  "roles": {
-    "realm": [
-      {
-        "name": "NEXTID_SUPERADMIN",
-        "description": "Institution administrator for the NextLife application"
-      },
-      {
-        "name": "nextlife.view",
-        "description": "Access the NextLife portal"
-      }
-    ]
-  },
   "groups": [
     {
-      "name": "NextLife Administrators",
-      "realmRoles": [
-        "NEXTID_SUPERADMIN",
-        "nextlife.view"
-      ]
+      "name": "NextLife Administrators"
     },
     {
-      "name": "NextLife Members",
-      "realmRoles": [
-        "nextlife.view"
-      ]
+      "name": "NextLife Members"
     }
   ]
 }

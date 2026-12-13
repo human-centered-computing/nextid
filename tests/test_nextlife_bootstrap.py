@@ -13,7 +13,9 @@ class NextLifeBootstrapTest(unittest.TestCase):
         self.assertEqual((realm['realm'], realm['displayName']), ('nextlife', 'NextLife'))
         self.assertEqual(realm['users'], [])
         self.assertEqual([realm[k] for k in ('loginTheme', 'accountTheme', 'adminTheme')], ['nextid'] * 3)
-        self.assertEqual(realm['groups'][0]['realmRoles'], ['NEXTID_SUPERADMIN', 'nextlife.view'])
+        self.assertEqual([g['name'] for g in realm['groups']], ['NextLife Administrators', 'NextLife Members'])
+        self.assertNotIn('roles', realm)
+        self.assertTrue(all('realmRoles' not in g and 'clientRoles' not in g for g in realm['groups']))
 
     def check_bootstrap(self, occupied=False):
         calls = []
