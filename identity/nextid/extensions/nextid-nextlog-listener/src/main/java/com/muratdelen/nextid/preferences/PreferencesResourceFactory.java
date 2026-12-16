@@ -24,7 +24,7 @@ import java.util.Set;
 public final class PreferencesResourceFactory implements RealmResourceProviderFactory {
     private static final String CLIENT = "nextlife-web";
     private static final String AUDIENCE = "nextid-self-preferences";
-    private static final Set<String> LOCALES = Set.of("tr", "en", "de", "ar", "ku", "es", "zh-CN", "ja");
+    private static final Set<String> LOCALES = Set.of("en", "tr", "de", "ar", "ku", "es", "ja", "zh-CN", "fr", "ru");
 
     @Override
     public RealmResourceProvider create(KeycloakSession session) {
