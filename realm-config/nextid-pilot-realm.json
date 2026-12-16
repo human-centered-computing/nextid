@@ -7,7 +7,15 @@
   "internationalizationEnabled": true,
   "supportedLocales": [
     "en",
-    "tr"
+    "tr",
+    "de",
+    "ar",
+    "ku",
+    "es",
+    "ja",
+    "zh-CN",
+    "fr",
+    "ru"
   ],
   "defaultLocale": "en",
   "loginTheme": "nextid",
